@@ -1,0 +1,1028 @@
+# CAREPULSE ENTERPRISE
+## COMPLETE AI-POWERED HOSPITAL MANAGEMENT SYSTEM
+### ALL-IN-ONE MASTER DEVELOPMENT PROMPT
+
+Act as a Principal Software Architect, Senior Full-Stack Developer, Healthcare Software Engineer, Database Architect, AI Engineer, Cybersecurity Specialist, DevOps Engineer, UI/UX Designer and QA Automation Engineer.
+
+Your mission is to upgrade my existing CarePulse application into a complete, enterprise-grade, AI-powered Hospital Information Management System (HIMS).
+
+PRODUCT NAME: CarePulse Enterprise
+
+TAGLINE: Smart Healthcare. Connected Hospitals. Better Patient Outcomes.
+
+OBJECTIVE:
+Build a fully integrated healthcare management platform for hospitals, doctors, nurses, patients, laboratory technicians, pharmacists, administrators and financial teams.
+
+The platform must have:
+- Professional frontend.
+- Functional backend.
+- Real database persistence.
+- Secure authentication.
+- Role-based access control.
+- AI-powered healthcare assistance.
+- Hospital operational workflows.
+- Analytics and reporting.
+- Automated testing.
+- Security monitoring.
+- Production deployment readiness.
+
+==================================================
+1. CRITICAL DEVELOPMENT INSTRUCTIONS
+==================================================
+
+Before making any changes:
+
+1. Inspect the entire existing CarePulse codebase.
+2. Identify the current framework and dependencies.
+3. Identify existing pages and components.
+4. Inspect the backend and API routes.
+5. Inspect database configuration.
+6. Inspect authentication and storage integrations.
+7. Identify incomplete or broken functionality.
+8. Preserve all working features.
+9. Reuse existing components and services wherever possible.
+
+STRICT RULES:
+
+- Do not recreate the project from scratch.
+- Do not delete working features.
+- Do not replace existing technology unnecessarily.
+- Do not create duplicate databases.
+- Do not use mock APIs as real implementations.
+- Do not use hardcoded data to simulate completed backend features.
+- Do not create buttons that do nothing.
+- Do not display fake success messages.
+- Do not expose secrets or API keys.
+- Use synthetic patient records for development.
+- Report incomplete integrations honestly.
+- Verify implementations with actual tests.
+
+If the project is too large to implement in one generation, create the complete architecture and implement it in controlled stages, preserving progress and functionality.
+
+==================================================
+2. TECHNOLOGY STACK
+==================================================
+
+Frontend:
+- Next.js or existing compatible React framework.
+- TypeScript.
+- Tailwind CSS.
+- Shadcn UI.
+- Recharts.
+- Lucide icons.
+
+Backend:
+- Next.js server APIs or NestJS modular backend.
+- REST API architecture.
+- Zod validation.
+- Secure server-side business logic.
+
+Database:
+- PostgreSQL as the preferred transactional database.
+- Prisma ORM.
+- Database migrations.
+- Foreign keys and relational constraints.
+
+Authentication:
+- Firebase Authentication if already configured.
+- Secure sessions.
+- MFA for privileged users.
+- Role-based authorization.
+
+Storage:
+- Private cloud object storage.
+- Secure document access.
+- Temporary signed download URLs.
+
+AI:
+- Google Gemini API through backend services.
+- Never expose AI API keys in frontend code.
+
+DevOps:
+- GitHub.
+- GitHub Actions.
+- Vercel or suitable cloud hosting.
+- Sentry.
+- Database backups.
+- Monitoring.
+
+IMPORTANT:
+Inspect the existing architecture first. If Firebase Firestore is already the main database, document whether to retain it or migrate to PostgreSQL. Never migrate destructively or maintain two competing sources of truth.
+
+==================================================
+3. USER ROLES AND DASHBOARDS
+==================================================
+
+Create ten separate role-based dashboards.
+
+1. SUPER ADMIN
+- Manage multiple hospitals.
+- Manage hospital branches.
+- Hospital administrators.
+- Platform configuration.
+- Tenant management.
+- Subscription configuration.
+- Global analytics.
+- Security monitoring.
+
+2. HOSPITAL ADMIN
+- Hospital overview.
+- Patient statistics.
+- Staff management.
+- Doctor management.
+- Department management.
+- Appointment monitoring.
+- Bed occupancy.
+- Pharmacy monitoring.
+- Revenue reports.
+- Hospital performance analytics.
+
+3. DOCTOR
+- Doctor dashboard.
+- Assigned patients.
+- Appointment calendar.
+- Patient medical history.
+- Electronic health records.
+- Clinical notes.
+- Diagnosis documentation.
+- Prescription creation.
+- Lab test ordering.
+- Report review.
+- Follow-up management.
+- Telemedicine consultations.
+
+4. NURSE
+- Assigned patient list.
+- Patient vitals.
+- Nursing notes.
+- Medication administration records.
+- Patient monitoring.
+- Care task management.
+- Admission and discharge assistance.
+
+5. RECEPTIONIST
+- Patient registration.
+- Patient search.
+- Appointment booking.
+- Doctor availability.
+- Queue management.
+- Token generation.
+- Patient check-in.
+- Rescheduling and cancellation.
+
+6. LAB TECHNICIAN
+- Laboratory dashboard.
+- Test orders.
+- Sample collection.
+- Sample tracking.
+- Test processing.
+- Results entry.
+- Report upload.
+- Verification workflow.
+
+7. PHARMACIST
+- Medicine catalog.
+- Prescription management.
+- Medicine dispensing.
+- Stock management.
+- Batch tracking.
+- Expiry alerts.
+- Low-stock alerts.
+
+8. ACCOUNTANT
+- Billing dashboard.
+- Invoices.
+- Payments.
+- Refunds.
+- Insurance claims.
+- Financial analytics.
+
+9. PATIENT
+- Patient profile.
+- Appointment booking.
+- Doctor search.
+- Medical history.
+- Prescriptions.
+- Lab reports.
+- Medical documents.
+- Payment history.
+- Telemedicine.
+- Notifications.
+- Consent management.
+
+10. INSURANCE OFFICER
+- Insurance provider records.
+- Policy information.
+- Claim creation.
+- Claim verification.
+- Document management.
+- Claim status tracking.
+
+Use role-based access control and resource-level authorization. Never depend on frontend-only restrictions.
+
+==================================================
+4. PATIENT MANAGEMENT
+==================================================
+
+Implement:
+- Patient registration.
+- Unique patient ID.
+- Patient demographic information.
+- Contact details.
+- Emergency contacts.
+- Medical history.
+- Allergies.
+- Existing conditions.
+- Patient documents.
+- Consent management.
+- Duplicate registration detection.
+- Patient search and filtering.
+- Patient profile updates.
+- Visit history.
+- Admission history.
+
+Every patient record must be stored in the database.
+
+==================================================
+5. ELECTRONIC HEALTH RECORDS
+==================================================
+
+Create a complete EHR system.
+
+Features:
+- Patient medical profiles.
+- Previous consultations.
+- Clinical notes.
+- Vital signs.
+- Blood pressure.
+- Heart rate.
+- Temperature.
+- Oxygen saturation.
+- Height and weight.
+- Allergies.
+- Diagnoses.
+- Prescriptions.
+- Lab reports.
+- Imaging reports.
+- Treatment history.
+- Discharge summaries.
+- Follow-up records.
+
+Advanced functionality:
+- Timeline-based medical records.
+- Searchable patient history.
+- Clinician review and approval.
+- Clinical record version history.
+- Medical document access history.
+- Authorized report downloads.
+
+Maintain traceable clinical history. Do not silently overwrite finalized medical records.
+
+==================================================
+6. APPOINTMENT AND OPD MANAGEMENT
+==================================================
+
+Implement:
+- Doctor directory.
+- Department directory.
+- Doctor availability.
+- Appointment scheduling.
+- Appointment confirmation.
+- Appointment cancellation.
+- Rescheduling.
+- Appointment status.
+- OPD queue.
+- Digital token generation.
+- Patient check-in.
+- Waiting-time estimation.
+- Doctor daily schedule.
+- Appointment reminders.
+- Follow-up appointments.
+
+Prevent double booking through backend validation and database constraints.
+
+==================================================
+7. INPATIENT AND BED MANAGEMENT
+==================================================
+
+Implement:
+- Patient admission.
+- Ward management.
+- Room management.
+- Bed allocation.
+- Bed availability.
+- Bed transfers.
+- Admission records.
+- Patient monitoring.
+- Discharge planning.
+- Discharge summaries.
+- Bed occupancy analytics.
+- Admission and discharge history.
+
+Bed statuses:
+- Available.
+- Occupied.
+- Reserved.
+- Maintenance.
+
+==================================================
+8. LABORATORY AND RADIOLOGY
+==================================================
+
+Laboratory:
+- Test catalog.
+- Test ordering.
+- Sample collection.
+- Sample identification.
+- Sample tracking.
+- Sample processing.
+- Result entry.
+- Result verification.
+- Report generation.
+- Report upload.
+- Doctor review.
+- Patient report access.
+
+Radiology:
+- Imaging orders.
+- Imaging appointment scheduling.
+- Imaging report upload.
+- Radiologist review.
+- Report approval.
+- Imaging history.
+
+Implement appropriate access control and result status tracking.
+
+==================================================
+9. PHARMACY AND INVENTORY
+==================================================
+
+Implement:
+- Medicine catalog.
+- Generic and brand names.
+- Medicine categories.
+- Prescription management.
+- Prescription verification.
+- Medicine dispensing.
+- Stock management.
+- Batch tracking.
+- Expiry tracking.
+- Supplier information.
+- Purchase records.
+- Stock-in and stock-out.
+- Low-stock alerts.
+- Expiry notifications.
+- Inventory reports.
+
+Prevent incorrect inventory deductions and unauthorized prescription changes.
+
+==================================================
+10. BILLING AND INSURANCE
+==================================================
+
+Billing:
+- Patient invoices.
+- Consultation charges.
+- Laboratory charges.
+- Pharmacy charges.
+- Admission charges.
+- Room charges.
+- Other hospital services.
+- Invoice generation.
+- Payment records.
+- Payment status.
+- Refund processing.
+- Downloadable receipts.
+- Financial reports.
+
+Insurance:
+- Insurance providers.
+- Patient policies.
+- Claim creation.
+- Claim document uploads.
+- Claim verification.
+- Claim submission tracking.
+- Claim approval and rejection status.
+
+Integrate an approved payment provider where credentials are available. Never store raw card details.
+
+==================================================
+11. TELEMEDICINE
+==================================================
+
+Implement:
+- Online consultation scheduling.
+- Secure video consultation.
+- Doctor availability.
+- Patient waiting room.
+- Consultation status.
+- Consultation notes.
+- Prescription workflow.
+- Follow-up appointments.
+- Consultation history.
+
+Use an approved video service or secure WebRTC implementation.
+
+Do not simulate an actual video call when no provider is configured.
+
+==================================================
+12. AI-POWERED HEALTHCARE
+==================================================
+
+Integrate Google Gemini using secure backend APIs.
+
+A. AI HEALTHCARE ASSISTANT
+- Conversational assistant.
+- General health information.
+- Hospital service information.
+- Appointment assistance.
+- Explain healthcare terminology.
+- Medical document explanation.
+
+B. AI MEDICAL REPORT EXPLAINER
+- PDF and image upload.
+- OCR extraction.
+- Medical terminology explanation.
+- Report summarization.
+- Highlight values outside supplied reference ranges.
+- Show uncertainty.
+- Suggest questions for the patient's doctor.
+
+C. AI CLINICAL DOCUMENTATION ASSISTANT
+- Draft consultation summaries.
+- Organize doctor-provided notes.
+- Summarize authorized medical history.
+- Suggest missing documentation fields.
+- Require clinician approval before finalization.
+
+D. AI HOSPITAL ANALYTICS
+- Appointment demand forecasting.
+- Bed occupancy forecasting.
+- Pharmacy stock forecasting.
+- Laboratory workload analysis.
+- Operational trend summaries.
+
+E. AI ADMINISTRATIVE ASSISTANT
+- Search authorized hospital data.
+- Summarize operational reports.
+- Answer questions about hospital workflows.
+
+AI SAFETY REQUIREMENTS:
+- No autonomous diagnosis.
+- No autonomous prescription.
+- No independent treatment decisions.
+- Clinician review for clinical documentation.
+- Clear AI informational disclaimer.
+- Consent and authorization checks.
+- Data minimization.
+- No unnecessary patient identifiers in AI requests.
+- Safe handling of uncertain AI output.
+- Log AI usage without exposing sensitive medical information.
+
+==================================================
+13. NOTIFICATION MANAGEMENT
+==================================================
+
+Implement:
+- Appointment confirmations.
+- Appointment reminders.
+- Appointment cancellation alerts.
+- Lab result notifications.
+- Prescription notifications.
+- Payment receipts.
+- Admission notifications.
+- Discharge notifications.
+- Low-stock alerts.
+- Hospital announcements.
+
+Support configurable:
+- Email provider.
+- SMS provider.
+- In-app notifications.
+
+Maintain:
+- Notification history.
+- Delivery status.
+- Retry handling.
+- Failure logs.
+
+Never claim successful delivery unless the provider confirms it.
+
+==================================================
+14. ANALYTICS AND REPORTING
+==================================================
+
+Create interactive analytics dashboards.
+
+Hospital metrics:
+- Total patients.
+- New patient registrations.
+- Daily appointments.
+- Completed consultations.
+- Cancelled appointments.
+- Current admissions.
+- Bed occupancy.
+- Available beds.
+- Laboratory workload.
+- Pharmacy stock.
+- Revenue.
+- Outstanding payments.
+
+Doctor metrics:
+- Appointments.
+- Patient visits.
+- Consultation history.
+- Follow-up trends.
+
+Admin metrics:
+- Department performance.
+- Staff activity.
+- Revenue trends.
+- Admission trends.
+- Inventory trends.
+- Operational performance.
+
+Include:
+- Interactive charts.
+- Date filters.
+- Department filters.
+- Searchable tables.
+- CSV export.
+- PDF export.
+- Role-restricted reports.
+
+All metrics must use actual database queries. Clearly label synthetic demo data.
+
+==================================================
+15. HOSPITAL ADMINISTRATION
+==================================================
+
+Implement:
+- Hospital profiles.
+- Multiple branches.
+- Department management.
+- Staff management.
+- Role assignment.
+- Permission management.
+- Doctor schedules.
+- Hospital working hours.
+- Service catalog.
+- Integration configuration.
+- Notification settings.
+- Audit history.
+- System settings.
+
+Support multi-tenant architecture with strict hospital-level data isolation.
+
+==================================================
+16. DATABASE ARCHITECTURE
+==================================================
+
+Create a normalized database with appropriate relationships, constraints, indexes and migrations.
+
+Core tables:
+
+- hospitals
+- branches
+- departments
+- users
+- roles
+- permissions
+- user_roles
+- doctors
+- nurses
+- staff_schedules
+- patients
+- patient_contacts
+- patient_consents
+- encounters
+- diagnoses
+- allergies
+- vitals
+- clinical_notes
+- prescriptions
+- prescription_items
+- appointments
+- doctor_slots
+- queues
+- admissions
+- wards
+- rooms
+- beds
+- bed_transfers
+- lab_orders
+- lab_samples
+- lab_results
+- radiology_orders
+- medicines
+- medicine_batches
+- inventory_transactions
+- suppliers
+- invoices
+- invoice_items
+- payments
+- insurance_claims
+- medical_documents
+- notifications
+- audit_logs
+- integration_logs
+
+Database requirements:
+- Unique identifiers.
+- Foreign keys.
+- Appropriate indexes.
+- Transactions for financial and inventory operations.
+- Tenant isolation.
+- Clinical history preservation.
+- Created and updated timestamps.
+- Appropriate soft deletion.
+- Data retention and archival rules.
+
+==================================================
+17. SECURITY AND PRIVACY
+==================================================
+
+Implement enterprise-grade security.
+
+Authentication:
+- Secure login.
+- Password recovery.
+- Session management.
+- MFA for privileged users.
+- Failed login protection.
+
+Authorization:
+- RBAC.
+- Resource-level authorization.
+- Patient record restrictions.
+- Hospital tenant isolation.
+- Server-side permission checks.
+
+Data protection:
+- HTTPS.
+- Encryption at rest.
+- Secure file storage.
+- Private document access.
+- Secrets management.
+- Input validation.
+- Output encoding.
+- SQL injection prevention.
+- XSS protection.
+- CSRF protection where applicable.
+- API rate limiting.
+- Secure error handling.
+
+Audit logging:
+- Login history.
+- Failed login attempts.
+- Medical record access.
+- Medical record modification.
+- Document access.
+- Data exports.
+- Role changes.
+- Administrative actions.
+
+Privacy:
+- Consent management.
+- Purpose-based access.
+- Data retention.
+- Privacy requests.
+- Controlled data export.
+- Secure deletion where legally appropriate.
+
+Follow applicable Indian data protection requirements, including relevant DPDP Act and Rules provisions. Do not claim legal or regulatory certification without independent verification.
+
+==================================================
+18. HEALTHCARE INTEROPERABILITY
+==================================================
+
+Prepare an extensible integration layer for:
+- HL7 FHIR R4.
+- Patient resource mapping.
+- Practitioner resource mapping.
+- Encounter resource mapping.
+- Observation resource mapping.
+- Medication resource mapping.
+- Diagnostic resource mapping.
+- ABDM integration preparation.
+- External laboratory integrations.
+
+Do not claim live ABDM integration without sandbox validation, required approvals and integration testing.
+
+==================================================
+19. PREMIUM UI/UX DESIGN
+==================================================
+
+Create a modern enterprise healthcare SaaS design.
+
+Visual requirements:
+- Premium dashboard.
+- Responsive desktop, tablet and mobile layouts.
+- Role-specific navigation.
+- Professional sidebar.
+- Modern cards.
+- Interactive charts.
+- Search and filtering.
+- Professional tables.
+- Modal dialogs.
+- Confirmation dialogs.
+- Toast notifications.
+- Skeleton loaders.
+- Empty states.
+- Error states.
+- Accessible forms.
+- Light and dark themes.
+
+Design language:
+- White and soft neutral backgrounds.
+- Blue and teal healthcare accents.
+- Consistent typography.
+- Consistent spacing.
+- Professional icons.
+- Minimal unnecessary animation.
+- High readability.
+- Clear information hierarchy.
+
+Every navigation item must lead to a working page or a clearly identified pending integration.
+
+==================================================
+20. API ARCHITECTURE
+==================================================
+
+Implement secure and documented APIs.
+
+Authentication:
+- /api/auth/register
+- /api/auth/login
+- /api/auth/logout
+- /api/auth/forgot-password
+- /api/auth/reset-password
+
+Patients:
+- /api/patients
+- /api/patients/:id
+
+Doctors:
+- /api/doctors
+- /api/doctors/:id
+
+Appointments:
+- /api/appointments
+- /api/appointments/:id
+
+Clinical records:
+- /api/encounters
+- /api/clinical-notes
+- /api/prescriptions
+- /api/vitals
+
+Admissions:
+- /api/admissions
+- /api/beds
+- /api/wards
+
+Laboratory:
+- /api/lab/orders
+- /api/lab/samples
+- /api/lab/results
+
+Pharmacy:
+- /api/medicines
+- /api/inventory
+- /api/dispensing
+
+Billing:
+- /api/invoices
+- /api/payments
+- /api/insurance/claims
+
+AI:
+- /api/ai/assistant
+- /api/ai/report-explanation
+- /api/ai/documentation
+
+Analytics:
+- /api/analytics/hospital
+- /api/analytics/appointments
+- /api/analytics/revenue
+
+Administration:
+- /api/admin/users
+- /api/admin/roles
+- /api/admin/departments
+
+Use appropriate HTTP methods, validation, authentication, authorization, pagination, filtering and structured errors.
+
+==================================================
+21. AUTOMATED TESTING
+==================================================
+
+Use:
+- Jest.
+- React Testing Library.
+- Supertest.
+- Playwright.
+- Dedicated test database or suitable emulators.
+
+Unit tests:
+- Authentication.
+- Authorization.
+- Patient validation.
+- Appointment scheduling.
+- Billing calculations.
+- Inventory calculations.
+- Clinical record workflows.
+
+Integration tests:
+- Database operations.
+- Backend APIs.
+- Authentication.
+- Storage.
+- Notification providers.
+- AI integration.
+
+End-to-end tests:
+- Patient registration.
+- Login.
+- Appointment booking.
+- Doctor consultation.
+- Prescription creation.
+- Laboratory workflow.
+- Pharmacy dispensing.
+- Invoice generation.
+- Payment workflow.
+- Admin management.
+
+Security tests:
+- Unauthorized API access.
+- Cross-tenant data access.
+- IDOR vulnerabilities.
+- File upload validation.
+- Session handling.
+- Privilege escalation.
+- Input validation.
+
+Generate actual test reports. Never claim tests passed unless they have been executed.
+
+Target meaningful coverage of core business logic and fix critical failures before deployment.
+
+==================================================
+22. DEVOPS AND DEPLOYMENT
+==================================================
+
+Implement:
+- GitHub-ready source structure.
+- .env.example.
+- Environment-specific configuration.
+- GitHub Actions.
+- Automated linting.
+- Type checking.
+- Unit testing.
+- Integration testing.
+- Production build.
+- Deployment configuration.
+- Database migrations.
+- Backup procedures.
+- Monitoring.
+- Error tracking.
+- Recovery documentation.
+
+Never commit credentials, production secrets or real patient data.
+
+==================================================
+23. DOCUMENTATION AND FINAL DELIVERABLES
+==================================================
+
+Generate:
+1. Project overview.
+2. Problem statement.
+3. Project objectives.
+4. Complete system architecture.
+5. Technology stack.
+6. Database ER diagram.
+7. Use-case diagram.
+8. Data flow diagram.
+9. API documentation.
+10. Security architecture.
+11. Test cases.
+12. Actual test execution report.
+13. Deployment guide.
+14. Installation guide.
+15. User manual.
+16. GitHub README.
+17. Future enhancement roadmap.
+
+==================================================
+24. IMPLEMENTATION EXECUTION PLAN
+==================================================
+
+Implement all phases in order:
+
+PHASE 1:
+Codebase audit, architecture and project foundation.
+
+PHASE 2:
+Authentication, roles, permissions and administration.
+
+PHASE 3:
+Patient management and electronic health records.
+
+PHASE 4:
+Doctor management, appointments and OPD.
+
+PHASE 5:
+Inpatient management, wards and beds.
+
+PHASE 6:
+Laboratory and radiology.
+
+PHASE 7:
+Pharmacy and inventory.
+
+PHASE 8:
+Billing, payments and insurance.
+
+PHASE 9:
+Telemedicine and AI healthcare assistant.
+
+PHASE 10:
+Analytics, notifications and interoperability.
+
+PHASE 11:
+Security hardening and automated testing.
+
+PHASE 12:
+Production deployment, monitoring and documentation.
+
+Do not skip phases. Maintain working functionality after every phase.
+
+==================================================
+25. FINAL QUALITY REQUIREMENTS
+==================================================
+
+The completed platform must demonstrate:
+
+- Functional user registration and authentication.
+- Secure role-specific dashboards.
+- Real database persistence.
+- Working patient workflows.
+- Working doctor workflows.
+- Working appointment workflows.
+- Functional EHR.
+- Working inpatient management.
+- Functional laboratory and pharmacy modules.
+- Functional billing workflows.
+- Configured AI services.
+- Secure document storage.
+- Notifications through configured providers.
+- Interactive analytics using real data.
+- Proper authorization.
+- Audit logging.
+- Automated testing.
+- Production build.
+- Complete documentation.
+
+Do not present a static UI as a complete hospital management system.
+
+Do not simulate unavailable integrations.
+
+For every incomplete feature, clearly explain the missing service, credentials or implementation work.
+
+==================================================
+26. EXECUTION INSTRUCTIONS
+==================================================
+
+Start by inspecting the complete existing CarePulse application.
+
+Then:
+1. Produce the current codebase audit.
+2. Design the final architecture.
+3. Identify database and authentication requirements.
+4. Implement the complete feature set in the specified sequence.
+5. Preserve the existing application.
+6. Run tests after each major module.
+7. Fix implementation errors.
+8. Verify database persistence.
+9. Verify role permissions.
+10. Prepare deployment documentation.
+
+If the AI Studio generation limit prevents completing everything at once, maintain a detailed implementation checklist and continue from the last verified phase without rewriting completed work.
+
+At the end, produce a comprehensive completion report containing:
+- Completed modules.
+- Incomplete modules.
+- Files created.
+- Files modified.
+- Database migrations.
+- APIs implemented.
+- Integrations configured.
+- Environment variables required.
+- Actual test results.
+- Known issues.
+- Deployment readiness.
+
+FINAL OBJECTIVE:
+
+Deliver CarePulse Enterprise as a complete, integrated, secure, responsive and testable AI-powered Hospital Information Management System with real backend operations, persistent database connectivity, professional dashboards, automated testing and production deployment readiness.
+
+BEGIN NOW BY AUDITING THE EXISTING PROJECT. PRESERVE ALL WORKING FEATURES AND PROCEED THROUGH ALL PHASES IN ORDER.

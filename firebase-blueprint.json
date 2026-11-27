@@ -1,0 +1,227 @@
+{
+  "entities": {
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Trusted administrator role assignment document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "grantedAt"]
+    },
+    "Doctor": {
+      "title": "Doctor",
+      "description": "CarePulse board-certified specialist profile.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "doctorName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "specialization": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "availability": { "type": "array" },
+        "contactInformation": { "type": "string", "maxLength": 200 },
+        "avatarUrl": { "type": "string", "maxLength": 400 },
+        "bio": { "type": "string", "maxLength": 1000 },
+        "experienceYears": { "type": "number" }
+      },
+      "required": ["id", "doctorName", "department", "specialization", "availability", "contactInformation", "avatarUrl", "bio", "experienceYears"]
+    },
+    "Patient": {
+      "title": "Patient",
+      "description": "Patient clinical profile and medical history keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientId": { "type": "string", "minLength": 6, "maxLength": 32, "pattern": "^CP-PT-[0-9]{4}-[0-9]{4,}$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 24, "pattern": "^\\+?[0-9\\s\\-().]{7,24}$" },
+        "dateOfBirth": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "gender": { "type": "string", "enum": ["Female", "Male", "Non-Binary", "Prefer Not to Say"] },
+        "address": { "type": "string", "minLength": 5, "maxLength": 250 },
+        "emergencyContactName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "emergencyContactPhone": { "type": "string", "minLength": 7, "maxLength": 24, "pattern": "^\\+?[0-9\\s\\-().]{7,24}$" },
+        "identificationType": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "identificationNumber": { "type": "string", "minLength": 4, "maxLength": 80 },
+        "medicalHistory": { "type": "object" },
+        "privacyConsent": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "patientId",
+        "fullName",
+        "email",
+        "phone",
+        "dateOfBirth",
+        "gender",
+        "address",
+        "emergencyContactName",
+        "emergencyContactPhone",
+        "identificationType",
+        "identificationNumber",
+        "medicalHistory",
+        "privacyConsent",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Scheduled clinical visit linking a patient and physician.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "appointmentId": { "type": "string", "minLength": 8, "maxLength": 32, "pattern": "^CP-APT-[0-9]{4}-[0-9]{4,}$" },
+        "patientUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientCode": { "type": "string", "maxLength": 32 },
+        "patientName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "patientPhone": { "type": "string", "maxLength": 24 },
+        "patientEmail": { "type": "string", "maxLength": 160 },
+        "doctorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "doctorName": { "type": "string", "maxLength": 120 },
+        "doctorDepartment": { "type": "string", "maxLength": 80 },
+        "doctorSpecialization": { "type": "string", "maxLength": 200 },
+        "doctorAvatarUrl": { "type": "string", "maxLength": 400 },
+        "appointmentDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "appointmentTime": { "type": "string", "pattern": "^[0-9]{2}:[0-9]{2}$", "maxLength": 5 },
+        "slotKey": { "type": "string", "minLength": 10, "maxLength": 160, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reason": { "type": "string", "minLength": 4, "maxLength": 500 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["Pending", "Scheduled", "Confirmed", "Cancelled", "Completed"] },
+        "adminRemarks": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "appointmentId",
+        "patientUid",
+        "patientCode",
+        "patientName",
+        "patientPhone",
+        "patientEmail",
+        "doctorId",
+        "doctorName",
+        "doctorDepartment",
+        "appointmentDate",
+        "appointmentTime",
+        "slotKey",
+        "reason",
+        "notes",
+        "status",
+        "adminRemarks",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AppointmentSlot": {
+      "title": "AppointmentSlot",
+      "description": "Non-PII physician time-slot reservation lock preventing concurrent double bookings.",
+      "type": "object",
+      "properties": {
+        "slotKey": { "type": "string", "minLength": 10, "maxLength": 160, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "doctorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "appointmentDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "appointmentTime": { "type": "string", "pattern": "^[0-9]{2}:[0-9]{2}$", "maxLength": 5 },
+        "appointmentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["Pending", "Scheduled", "Confirmed", "Cancelled", "Completed"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slotKey", "doctorId", "appointmentDate", "appointmentTime", "appointmentId", "status", "updatedAt"]
+    },
+    "MedicalDocument": {
+      "title": "MedicalDocument",
+      "description": "Private medical document metadata pointing to Firebase Storage, Appwrite, or confined server storage.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientCode": { "type": "string", "maxLength": 32 },
+        "patientName": { "type": "string", "maxLength": 120 },
+        "documentName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "documentType": { "type": "string", "enum": ["Medical Report", "Prescription", "Test Report", "Referral Document"] },
+        "mimeType": { "type": "string", "enum": ["application/pdf", "image/png", "image/jpeg"] },
+        "fileSize": { "type": "number" },
+        "storageProvider": { "type": "string", "enum": ["firebase_storage", "appwrite", "local_secure"] },
+        "storageFileId": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "storagePath": { "type": "string", "maxLength": 300 },
+        "uploadedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "patientUid", "documentName", "documentType", "mimeType", "fileSize", "storageProvider", "storageFileId", "uploadedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "SMS and portal notification record linked to a patient and appointment.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientName": { "type": "string", "maxLength": 120 },
+        "appointmentId": { "type": "string", "maxLength": 128 },
+        "appointmentCode": { "type": "string", "maxLength": 32 },
+        "recipientPhone": { "type": "string", "maxLength": 24 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "notificationType": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "deliveryStatus": { "type": "string", "enum": ["sent", "simulated_dev", "failed"] },
+        "providerSid": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "patientUid", "recipientPhone", "message", "notificationType", "deliveryStatus", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable HIPAA clinical audit log entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userRole": { "type": "string", "enum": ["patient", "admin", "system"] },
+        "action": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "resourceType": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "resourceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 500 },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "userRole", "action", "resourceType", "resourceId", "details", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Authorized clinical administrator role records."
+    },
+    "/doctors/{doctorId}": {
+      "schema": { "$ref": "#/entities/Doctor" },
+      "description": "CarePulse specialist physician directory."
+    },
+    "/patients/{uid}": {
+      "schema": { "$ref": "#/entities/Patient" },
+      "description": "Private patient demographic and medical history records."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Patient doctor appointments with status and admin remarks."
+    },
+    "/appointmentSlots/{slotKey}": {
+      "schema": { "$ref": "#/entities/AppointmentSlot" },
+      "description": "Non-PII time-slot reservation locks to prevent double-booking."
+    },
+    "/medicalDocuments/{docId}": {
+      "schema": { "$ref": "#/entities/MedicalDocument" },
+      "description": "Medical document metadata pointing to secure Appwrite or private storage."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Patient SMS and portal appointment notification records."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only HIPAA audit log trail."
+    }
+  }
+}

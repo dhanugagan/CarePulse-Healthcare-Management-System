@@ -1,0 +1,6 @@
+{
+  "name": "CarePulse – Healthcare Management System",
+  "description": "Complete healthcare management platform for patient registration, appointment scheduling, clinical administration, secure medical document storage, SMS notifications, and application monitoring.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,39 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Default-deny all paths unless explicitly permitted
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isVerifiedUser() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isStorageAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.admin == true ||
+        request.auth.token.email == 'dhanushudedar@gmail.com'
+      );
+    }
+
+    function isAllowedMedicalFile(fileName) {
+      return request.resource != null
+        && request.resource.size > 0
+        && request.resource.size <= 25 * 1024 * 1024
+        && request.resource.contentType in ['application/pdf', 'image/png', 'image/jpeg']
+        && fileName.matches('^[a-zA-Z0-9_\\-]+\\.(pdf|PDF|png|PNG|jpg|JPG|jpeg|JPEG)$');
+    }
+
+    // Patient-scoped private medical documents vault
+    match /medical-documents/{uid}/{fileName} {
+      allow get: if isVerifiedUser() && (request.auth.uid == uid || isStorageAdmin());
+      allow list: if isVerifiedUser() && (request.auth.uid == uid || isStorageAdmin());
+      allow create: if isVerifiedUser()
+        && request.auth.uid == uid
+        && isAllowedMedicalFile(fileName);
+      allow update: if false;
+      allow delete: if isVerifiedUser() && (request.auth.uid == uid || isStorageAdmin());
+    }
+  }
+}
